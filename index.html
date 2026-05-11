@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God is Good Autos - Premium Car Dealership</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+     <link rel="stylesheet" href="style.css">
+     
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   
+
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center space-x-2">
+                        <i class="fas fa-car text-blue-600 text-2xl"></i>
+                        <span class="text-xl font-bold text-gray-800">God is Good Autos</span>
+                    </a>
+
+
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-800 hover:text-blue-600 transition">Home</a>
+                    <a href="#inventory" class="text-gray-800 hover:text-blue-600 transition">Inventory</a>
+                    <a href="#services" class="text-gray-800 hover:text-blue-600 transition">Services</a>
+                    <a href="#testimonials" class="text-gray-800 hover:text-blue-600 transition">Testimonials</a>
+                    <a href="#contact" class="text-gray-800 hover:text-blue-600 transition">Contact</a>
+
+                     <div class="relative cursor-pointer" onclick="openCart()">
+                         <i class="fas fa-shopping-cart text-2xl text-gray-800"></i>
+
+                              <span id="cart-count"
+                              class="absolute -top-2 -right-2 bg-red-600 text-white text-xs px-2 py-1 rounded-full">
+            0
+                         </span>
+                     </div>
+                    </div>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-gray-800">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white pb-4 px-4">
+            <a href="#" class="block py-2 text-gray-800 hover:text-blue-600 transition">Home</a>
+            <a href="#inventory" class="block py-2 text-gray-800 hover:text-blue-600 transition">Inventory</a>
+            <a href="#services" class="block py-2 text-gray-800 hover:text-blue-600 transition">Services</a>
+            <a href="#testimonials" class="block py-2 text-gray-800 hover:text-blue-600 transition">Testimonials</a>
+            <a href="#contact" class="block py-2 text-gray-800 hover:text-blue-600 transition">Contact</a>
+        </div>
+    </nav>
+
+   <!-- Hero Section -->
+    <section class="hero h-screen flex items-center justify-center text-white relative overflow-hidden">
+
+    <!-- SLIDES -->
+    <div class="absolute inset-0">
+        <img src="images/honda-2020.jpeg" class="slide">
+        <img src="images/toyota-2003.jpeg" class="slide">
+        <img src="images/toyota-2004.jpeg" class="slide">
+        <img src="images/camry-2011.jpeg" class="slide">
+        <img src="images/camry-2013.jpeg" class="slide">
+        <img src="images/highlander-2015.jpeg" class="slide">
+        <img src="images/honda-2020.jpeg" class="slide">
+        <img src="images/lexus-2017.jpeg" class="slide">
+    </div>
+
+    <!-- DARK OVERLAY -->
+    <div class="absolute inset-0 bg-black/60"></div>
+
+    <!-- TEXT CONTENT (your original content preserved) -->
+    <div class="text-center px-4 relative z-10">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">
+    Buy Verified Cars in Ibadan
+</h1>
+
+<p class="text-lg md:text-xl mb-6 max-w-2xl mx-auto">
+    Clean, tested, and affordable vehicles. No hidden issues. No stress.
+</p>
+
+<!-- BUTTONS -->
+<div class="flex flex-col md:flex-row gap-4 justify-center">
+
+    <!-- PRIMARY CTA -->
+    <a href="#inventory"
+       class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-full font-semibold">
+        View Available Cars
+    </a>
+
+    <!-- SECOND CTA -->
+    <a href="https://wa.me/2349013757400"
+       target="_blank"
+       class="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-full font-semibold">
+        Chat on WhatsApp
+    </a>
+
+</div>
+
+<!-- TRUST LINE -->
+<p class="mt-4 text-sm text-gray-200">
+    ✔ Verified Cars • ✔ Trusted Dealer • ✔ Fast Delivery
+</p>
+
+</section>
+
+
+
+
+    <!-- Search Box -->
+    <div class="search-box bg-white/80 rounded-lg shadow-xl p-6 max-w-5xl mx-auto -mt-20 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+                <label class="block text-gray-700 mb-2">Make</label>
+                <select id="make-filter" class="w-full p-2 border border-gray-300 rounded">
+                    <option value="all">All Makes</option>
+<option value="Toyota">Toyota</option>
+<option value="Honda">Honda</option>
+<option value="Lexus">Lexus</option>
+<option value="Jeep">Jeep</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-2">Model</label>
+                <select id="model-filter" class="w-full p-2 border border-gray-300 rounded">
+                    <option value="all">All Models</option>
+                    <option value="Camry">Camry</option>
+                    <option value="Corolla">Corolla</option>
+                    <option value="Highlander">Highlander</option>
+                    <option value="Accord">Accord</option>
+                    <option value="RX350">RX350</option>
+                    <option value="ES350">ES350</option>
+                    <option value="Wrangler">Wrangler</option>
+                    <option value="Sienna">Sienna</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-gray-700 mb-2">Price Range</label>
+                <select id="price-filter" class="w-full p-2 border border-gray-300 rounded">
+                   <option value="all">Any Price</option>
+                    <option value="10000000">Under ₦10M</option>
+                    <option value="20000000">Under ₦20M</option>
+                    <option value="30000000">Under ₦30M</option>
+                    <option value="50000000">Under ₦50M</option>
+                </select>
+            </div>
+            <div class="flex items-end">
+                <button id="search-button" class="w-full bg-blue-600 hover:bg-blue-700 text-white p-2 rounded transition">Search</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="inventory" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Featured Vehicles</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Explore our premium selection of vehicles</p>
+        </div>
+        
+
+        <div id="car-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            <!-- Cars will be injected here by JavaScript -->
+        </div>
+
+    </div>
+</section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Services</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Comprehensive automotive services to meet all your needs</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-md text-center hover:shadow-lg transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-car text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Vehicle Sales</h3>
+                    <p class="text-gray-600">Wide selection of new and pre-owned vehicles with competitive pricing and flexible financing options.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-md text-center hover:shadow-lg transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-tools text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Maintenance</h3>
+                    <p class="text-gray-600">Expert maintenance and repair services performed by certified technicians using genuine parts.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-md text-center hover:shadow-lg transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-file-signature text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Financing</h3>
+                    <p class="text-gray-600">Customized financing solutions with competitive rates and terms to fit your budget and needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Customer Testimonials</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Hear what our customers say about their experience</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-gray-100 p-8 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah Johnson" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Sarah Johnson</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The team at God is Good Autos made my car buying experience seamless. They found me the perfect BMW and got me a great financing deal. Highly recommend!"</p>
+                </div>
+                
+                <div class="testimonial-card bg-gray-100 p-8 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Michael Chen</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"I've purchased three cars from God is Good Autos over the years. Their service department is top-notch and they always treat me like family."</p>
+                </div>
+                
+                <div class="testimonial-card bg-gray-100 p-8 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Emily Rodriguez" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Emily Rodriguez</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"As a first-time car buyer, I was nervous about the process. The team at God is Good Autos walked me through everything and made sure I got exactly what I needed."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Contact Us</h2>
+                    <p class="text-gray-600 mb-8">Have questions or ready to schedule a test drive? Reach out to our team and we'll be happy to assist you.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Location</h4>
+                                <p class="text-gray-600">opposite aerodrome gra samadan Ibadan</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone-alt text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Phone</h4>
+                                <p class="text-gray-600"> 09013757400</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Email</h4>
+                                <p class="text-gray-600">yusuffmusefiu236@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-clock text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Hours</h4>
+                                <p class="text-gray-600">Mon-Fri: 9am - 7pm<br>Sat: 9am - 5pm<br>Sun: 10am - 4pm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Send Us a Message</h3>
+                    <form>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">First Name</label>
+                                <input type="text" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Last Name</label>
+                                <input type="text" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">Email</label>
+                            <input type="email" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">Phone</label>
+                            <input type="tel" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2">Message</label>
+                            <textarea class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-600" rows="4"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded font-semibold transition">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <a href="#" class="flex items-center space-x-2 mb-6">
+                        <i class="fas fa-car text-blue-600 text-2xl"></i>
+                        <span class="text-xl font-bold">God is Good Autos</span>
+                    </a>
+                    <p class="text-gray-400 mb-4">Premium car dealership offering the best selection of luxury and performance vehicles.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#inventory" class="text-gray-400 hover:text-white transition">Inventory</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-white transition">Testimonials</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Popular Brands</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">BMW</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Mercedes-Benz</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Audi</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Porsche</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Tesla</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for the latest updates and offers.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="p-2 rounded-l focus:outline-none text-gray-800 w-full">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 px-4 rounded-r transition"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 God is Good Autos. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <a href="https://wa.me/2349013757400" 
+   target="_blank"
+   class="whatsapp-float">
+   <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- CAR DETAILS MODAL -->
+<div id="car-modal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
+    
+    <div class="bg-white max-w-2xl w-full rounded-lg overflow-hidden relative">
+
+        <!-- CLOSE BUTTON -->
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-800 text-xl">
+            ✕
+        </button>
+
+        <!-- IMAGE -->
+       <img id="modal-image" class="w-full h-64 object-cover">
+
+<!-- THUMBNAILS -->
+<div id="modal-thumbnails" class="flex gap-2 p-4 overflow-x-auto"></div>
+
+        <!-- CONTENT -->
+        <div class="p-6">
+            <h2 id="modal-title" class="text-2xl font-bold mb-2"></h2>
+            <p id="modal-price" class="text-blue-600 font-bold mb-4"></p>
+
+            <div class="grid grid-cols-2 gap-4 text-sm text-gray-700">
+                <p><strong>Condition:</strong> <span id="modal-condition"></span></p>
+                <p><strong>Type:</strong> <span id="modal-type"></span></p>
+                <p><strong>Fuel:</strong> <span id="modal-fuel"></span></p>
+                <p><strong>Year:</strong> <span id="modal-year"></span></p>
+                <p><strong>Engine:</strong> <span id="modal-engine"></span></p>
+                <p><strong>Cylinders:</strong> <span id="modal-cylinder"></span></p>
+                <p><strong>Interior:</strong> <span id="modal-interior"></span></p>
+                <p><strong>Status:</strong> <span id="modal-status"></span></p>
+            </div>
+
+            <!-- WHATSAPP BUTTON -->
+            <a id="modal-whatsapp"
+               target="_blank"
+               class="block mt-6 bg-green-600 hover:bg-green-700 text-white text-center py-3 rounded">
+                Chat on WhatsApp
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- CART PANEL -->
+<div id="cart-panel"
+     class="fixed top-0 right-0 h-full w-80 bg-white shadow-lg transform translate-x-full transition duration-300 z-50">
+
+    <div class="p-4 border-b flex justify-between items-center">
+        <h2 class="text-xl font-bold">Your Cart</h2>
+        <button onclick="closeCart()" class="text-xl">&times;</button>
+    </div>
+
+    <div id="cart-items" class="p-4 space-y-4 overflow-y-auto h-[70%]">
+        <!-- Items will appear here -->
+    </div>
+
+   <div class="p-4 border-t">
+
+    <p class="text-lg font-bold mb-3">
+        Total: <span id="cart-total">₦0</span>
+    </p>
+
+    <a id="checkout-btn"
+       target="_blank"
+       class="block w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded text-center">
+        Buy on WhatsApp
+    </a>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
