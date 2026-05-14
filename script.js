@@ -404,11 +404,35 @@ document.getElementById("search-button")
 
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
+function showToast(message) {
+    const toast = document.createElement("div");
+
+    toast.textContent = message;
+
+    toast.className = `
+        fixed bottom-6 left-1/2 -translate-x-1/2
+        bg-black text-white px-4 py-3 rounded-lg shadow-lg z-[9999]
+        text-sm
+    `;
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 2000);
+}
+
 function addToCart(id) {
     const car = cars.find(c => c.id === id);
    
 
-    cart.push(car);
+    const existing = cart.find(item => item.id === id);
+
+if (existing) {
+    existing.qty = (existing.qty || 1) + 1;
+} else {
+    cart.push({ ...car, qty: 1 });
+}
 
     localStorage.setItem("cart", JSON.stringify(cart));
 
@@ -416,17 +440,18 @@ function addToCart(id) {
 
     renderCartItems(); // 🔥 ADD THIS LINE
 
-    alert(car.name + " added to cart");
+    showToast(car.name + " added to cart");
 }
 
 function updateCartCount() {
     const countElement = document.getElementById("cart-count");
 
-    if (countElement) {
-        countElement.textContent = cart.length;
-    }
-}
+    const totalItems = cart.reduce((sum, item) => {
+        return sum + (item.qty || 1);
+    }, 0);
 
+    countElement.textContent = totalItems;
+}
 console.log("Total cars loaded:", cars.length);
 
 // initialize count on page load
@@ -557,9 +582,9 @@ function renderCartItems() {
     </div>
 
     <button onclick="removeFromCart(${index})"
-        class="text-red-600 text-sm">
-        Remove
-    </button>
+    class="w-6 h-6 flex items-center justify-center rounded-full hover:bg-red-100 text-red-500 text-lg font-bold">
+    ×
+</button>
 `;
 
         container.appendChild(item);
@@ -576,12 +601,16 @@ function renderCartItems() {
 }
 
 function removeFromCart(index) {
+    const removed = cart[index];
+
     cart.splice(index, 1);
 
     localStorage.setItem("cart", JSON.stringify(cart));
 
     updateCartCount();
     renderCartItems();
+
+    showToast(removed.name + " removed");
 }
 
 renderCartItems();
@@ -698,4 +727,11 @@ function renderFilteredCars(filteredCars) {
 
         container.appendChild(card);
     });
+}
+
+function openCart() {
+    document.getElementById("cart-panel")
+        .classList.remove("translate-x-full");
+
+    renderCartItems();
 }
